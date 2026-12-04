@@ -1,3 +1,35 @@
+## [v2.5.0] - 2026-11-25
+
+### What's new
+
+- **Moodle Design System.** The block and the All courses page are built from Moodle Design
+  System links, badges and alerts, with Font Awesome icons and the theme's own font. Every
+  navigation is an MDS Link (Grade now, All courses, Activity report), status badges carry a
+  short label with the waiting time beneath, the figures sit on clean cards, each quiz row
+  shows the quiz with its course beneath, and the block follows Moodle's dark mode.
+- **Accessible.** No WCAG 2.2 AA violations in light or dark mode; every Grade now link names
+  its quiz for screen readers; the table has a caption and row headers.
+- **Human oversight note (EU AI Act, Article 14).** A line under the table reminds graders that
+  AI suggestions are drafts and that no mark reaches the gradebook until a grader approves it.
+- **Paused AI suggestions are shown.** When the site has paused AI suggestions in the AI Essay
+  Grader, the block says so.
+
+### Fixed
+
+- **All courses failed for teachers.** The link was shown to graders whose permission was
+  checked at site level, where a course teacher has none, so the page refused them. Anyone who
+  can grade in a course can now open it, and it lists only their courses.
+- The title appeared twice, once in the block header and once inside the block.
+- "Proctoring reports" and parts of the notification email were hard-coded in English; course
+  and quiz names in the email now show without multi-language tags; the cron log no longer
+  records email addresses.
+- The All courses page carried its own inline styles; it now uses the block's stylesheet.
+
+### Changed
+
+- Name: **AI Essay Grader dashboard**, matching the AI Essay Grader. Labels are in sentence case.
+- Supported Moodle versions are now 4.4 to 5.3, the versions tested in CI.
+
 ## [v2.4.0] - 2026-10-24
 
 ### What's new
@@ -96,7 +128,7 @@
 ### Changed
 - RELEASE RECOVERY: Republished the reviewed authoritative source under a new immutable tag because the historical tag contained a different source tree. No functional changes.
 
-# Changelog - AI Grader Dashboard Block
+# Changelog - AI Essay Grader dashboard block
 
 All notable changes to this plugin will be documented in this file.
 
