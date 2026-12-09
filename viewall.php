@@ -30,7 +30,7 @@ require_once(dirname(dirname(dirname(__FILE__))) . '/config.php');
 // normally only auto-loaded by the block rendering pipeline — NOT during a plain page
 // request — causing "Class 'block_base' not found" on some Moodle installations.
 // Fix: load locallib.php instead (pure functions, zero dependency on block_base) and
-// call aigrader_dashboard_fetch_all_data() directly.
+// call block_aigrader_dashboard_fetch_all_data() directly.
 require_once($CFG->dirroot . '/blocks/aigrader_dashboard/locallib.php');
 
 require_login();
@@ -44,8 +44,8 @@ $PAGE->set_heading(get_string('view_all_courses_title', 'block_aigrader_dashboar
 // Anyone who can grade essays in at least one course may open this page: it lists only the
 // courses they can grade. The check was made against the system context, where a course
 // teacher holds neither capability, so the block's own "View all" link failed for teachers.
-$data = aigrader_dashboard_fetch_all_data();
-if (!$data['courses'] && !is_siteadmin() && !aigrader_dashboard_get_gradable_course_ids()) {
+$data = block_aigrader_dashboard_fetch_all_data();
+if (!$data['courses'] && !is_siteadmin() && !block_aigrader_dashboard_get_gradable_course_ids()) {
     require_capability('block/aigrader_dashboard:viewall', $context);
 }
 

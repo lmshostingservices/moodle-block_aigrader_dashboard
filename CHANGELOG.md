@@ -1,3 +1,11 @@
+## [v2.5.1] - 2026-12-09
+
+### Changed
+
+- The block's helper functions now all start with the plugin's full name
+  (block_aigrader_dashboard_...), as Moodle's coding rules ask. No change to how the block
+  looks or works, and nothing to do after upgrading.
+
 ## [v2.5.0] - 2026-11-25
 
 ### What's new
