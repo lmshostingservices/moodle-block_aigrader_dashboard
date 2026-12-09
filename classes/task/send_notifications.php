@@ -200,6 +200,6 @@ class send_notifications extends \core\task\scheduled_task {
         global $CFG;
         require_once($CFG->dirroot . '/blocks/aigrader_dashboard/locallib.php');
 
-        return aigrader_dashboard_get_ungraded_data(null, false);
+        return block_aigrader_dashboard_get_ungraded_data(null, false);
     }
 }

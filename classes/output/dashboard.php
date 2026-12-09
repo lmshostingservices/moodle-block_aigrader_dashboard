@@ -36,7 +36,7 @@ class dashboard {
     /**
      * The whole dashboard.
      *
-     * @param array $data From aigrader_dashboard_get_ungraded_data(): courses, total, overdue.
+     * @param array $data From block_aigrader_dashboard_get_ungraded_data(): courses, total, overdue.
      * @param bool $fullpage True on the full page: every course, and no "view all" link.
      * @return string HTML.
      */

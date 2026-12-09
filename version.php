@@ -30,7 +30,7 @@
  *          data-fetching logic (get_gradable_course_ids, get_ungraded_data,
  *          fetch_all_data) into locallib.php as plain functions with ZERO dependency on
  *          block_base or blocklib.php. viewall.php now requires locallib.php directly and
- *          calls aigrader_dashboard_fetch_all_data() — no block class file is loaded.
+ *          calls block_aigrader_dashboard_fetch_all_data() — no block class file is loaded.
  *          block_aigrader_dashboard::fetch_all_data() proxies to locallib so existing
  *          callers continue to work. PHP-only fix (locallib.php added, viewall.php +
  *          block_aigrader_dashboard.php updated). No DB schema changes.
@@ -57,9 +57,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_aigrader_dashboard';
-$plugin->version   = 2026112501;
+$plugin->version   = 2026120900;
 $plugin->requires  = 2024042200;
 $plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '2.5.0';
-$plugin->release_prev = '2.4.0';
+$plugin->release   = '2.5.1';
+$plugin->release_prev = '2.5.0';

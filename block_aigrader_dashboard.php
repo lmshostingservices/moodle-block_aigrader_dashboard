@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 // Load shared data-fetching functions from locallib.php so that viewall.php.
-// can call aigrader_dashboard_fetch_all_data() WITHOUT ever needing to load this
+// can call block_aigrader_dashboard_fetch_all_data() WITHOUT ever needing to load this
 // class file (which extends block_base and requires blocklib.php).
 require_once(__DIR__ . '/locallib.php');
 
@@ -105,8 +105,8 @@ class block_aigrader_dashboard extends block_base {
      */
     public static function fetch_all_data(): array {
         // Proxy to the standalone function in locallib.php so that viewall.php.
-        // can call aigrader_dashboard_fetch_all_data() directly without loading this class.
-        return aigrader_dashboard_fetch_all_data();
+        // can call block_aigrader_dashboard_fetch_all_data() directly without loading this class.
+        return block_aigrader_dashboard_fetch_all_data();
     }
 
     /**
@@ -118,7 +118,7 @@ class block_aigrader_dashboard extends block_base {
     private function get_gradable_course_ids() {
         // Delegated to locallib.php (v2.1.0) so the block and viewall.php resolve the
         // same course set from the same code.
-        return aigrader_dashboard_get_gradable_course_ids();
+        return block_aigrader_dashboard_get_gradable_course_ids();
     }
 
     /**
@@ -134,7 +134,7 @@ class block_aigrader_dashboard extends block_base {
      * @return array{courses: array, total: int, overdue: int}
      */
     private function get_ungraded_data(array $gradablecourseids) {
-        return aigrader_dashboard_get_ungraded_data($gradablecourseids);
+        return block_aigrader_dashboard_get_ungraded_data($gradablecourseids);
     }
 
     /**

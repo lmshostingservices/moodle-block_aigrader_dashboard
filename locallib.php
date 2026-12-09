@@ -26,7 +26,7 @@
  *
  * Called by:
  *  - block_aigrader_dashboard::fetch_all_data()  (proxies here)
- *  - viewall.php  (calls aigrader_dashboard_fetch_all_data() directly)
+ *  - viewall.php  (calls block_aigrader_dashboard_fetch_all_data() directly)
  *
  * @package    block_aigrader_dashboard
  * @copyright  2026 LMS Hosting Services
@@ -46,7 +46,7 @@ if (!defined('BLOCK_AIGRADER_DASHBOARD_DEFAULT_CACHE_TTL')) {
  *
  * @return int[]
  */
-function aigrader_dashboard_get_gradable_course_ids(): array {
+function block_aigrader_dashboard_get_gradable_course_ids(): array {
     global $DB, $USER;
 
     if (is_siteadmin()) {
@@ -77,7 +77,7 @@ function aigrader_dashboard_get_gradable_course_ids(): array {
  *
  * @return bool
  */
-function aigrader_dashboard_hide_inactive_enabled(): bool {
+function block_aigrader_dashboard_hide_inactive_enabled(): bool {
     $local = get_config('block_aigrader_dashboard', 'hide_inactive_students');
 
     // The 'inherit' default defers to quiz_aigrader so one switch governs the whole.
@@ -113,8 +113,8 @@ function aigrader_dashboard_hide_inactive_enabled(): bool {
  * @param array $params Query parameters, appended to by reference.
  * @return string SQL to append to the WHERE clause (empty when the filter is off).
  */
-function aigrader_dashboard_active_enrolment_sql(array &$params): string {
-    if (!aigrader_dashboard_hide_inactive_enabled()) {
+function block_aigrader_dashboard_active_enrolment_sql(array &$params): string {
+    if (!block_aigrader_dashboard_hide_inactive_enabled()) {
         return '';
     }
 
@@ -151,7 +151,7 @@ function aigrader_dashboard_active_enrolment_sql(array &$params): string {
  * @param moodle_database $db
  * @return string SQL to append to the WHERE clause.
  */
-function aigrader_dashboard_nonblank_answer_sql($db): string {
+function block_aigrader_dashboard_nonblank_answer_sql($db): string {
     $valuecmp = $db->sql_compare_text('qasd.value', 255);
 
     // Empty output produced by Atto / TinyMCE / plain text areas.
@@ -209,7 +209,7 @@ function aigrader_dashboard_nonblank_answer_sql($db): string {
  *
  * @return int[] Question attempt ids, de-duplicated.
  */
-function aigrader_dashboard_candidate_attempt_ids(): array {
+function block_aigrader_dashboard_candidate_attempt_ids(): array {
     global $DB;
 
     $sql = "SELECT qa.id
@@ -248,10 +248,10 @@ function aigrader_dashboard_candidate_attempt_ids(): array {
  *
  * @return stdClass[] One row per course/quiz pair, keyed by a course+quiz identifier.
  */
-function aigrader_dashboard_query_ungraded_rows(): array {
+function block_aigrader_dashboard_query_ungraded_rows(): array {
     global $DB;
 
-    $attemptids = aigrader_dashboard_candidate_attempt_ids();
+    $attemptids = block_aigrader_dashboard_candidate_attempt_ids();
     if (empty($attemptids)) {
         return [];
     }
@@ -276,8 +276,8 @@ function aigrader_dashboard_query_ungraded_rows(): array {
 
         // Inactive students excluded, and blank essays excluded to match the grading
         // queue (v2.1.0). Both fragments append their own named parameters.
-        $enrolwhere = aigrader_dashboard_active_enrolment_sql($params);
-        $answerwhere = aigrader_dashboard_nonblank_answer_sql($DB);
+        $enrolwhere = block_aigrader_dashboard_active_enrolment_sql($params);
+        $answerwhere = block_aigrader_dashboard_nonblank_answer_sql($DB);
 
         [$insql, $inparams] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED, 'agdqa');
         $params = array_merge($params, $inparams);
@@ -335,7 +335,7 @@ function aigrader_dashboard_query_ungraded_rows(): array {
  *
  * @return int
  */
-function aigrader_dashboard_cache_ttl(): int {
+function block_aigrader_dashboard_cache_ttl(): int {
     $ttl = get_config('block_aigrader_dashboard', 'cache_ttl');
     if ($ttl === false || $ttl === null || $ttl === '') {
         return BLOCK_AIGRADER_DASHBOARD_DEFAULT_CACHE_TTL;
@@ -352,8 +352,8 @@ function aigrader_dashboard_cache_ttl(): int {
  *
  * @return string
  */
-function aigrader_dashboard_cache_key(): string {
-    return sha1(json_encode([1, aigrader_dashboard_hide_inactive_enabled()]));
+function block_aigrader_dashboard_cache_key(): string {
+    return sha1(json_encode([1, block_aigrader_dashboard_hide_inactive_enabled()]));
 }
 
 /**
@@ -373,14 +373,14 @@ function aigrader_dashboard_cache_key(): string {
  *                       used by the scheduled task.
  * @return stdClass[]
  */
-function aigrader_dashboard_get_rows_cached(bool $blocking = false): array {
-    $ttl = aigrader_dashboard_cache_ttl();
+function block_aigrader_dashboard_get_rows_cached(bool $blocking = false): array {
+    $ttl = block_aigrader_dashboard_cache_ttl();
     if ($ttl <= 0 && !$blocking) {
-        return aigrader_dashboard_query_ungraded_rows();
+        return block_aigrader_dashboard_query_ungraded_rows();
     }
 
     $cache = cache::make('block_aigrader_dashboard', 'ungradeddata');
-    $key = aigrader_dashboard_cache_key();
+    $key = block_aigrader_dashboard_cache_key();
     $cached = $cache->get($key);
 
     $hasrows = is_array($cached) && isset($cached['generated'], $cached['rows']);
@@ -408,7 +408,7 @@ function aigrader_dashboard_get_rows_cached(bool $blocking = false): array {
             return $cached['rows'];
         }
 
-        $rows = aigrader_dashboard_query_ungraded_rows();
+        $rows = block_aigrader_dashboard_query_ungraded_rows();
         $cache->set($key, ['generated' => time(), 'rows' => $rows]);
         return $rows;
     } finally {
@@ -424,8 +424,8 @@ function aigrader_dashboard_get_rows_cached(bool $blocking = false): array {
  *
  * @return int Number of course/quiz rows stored.
  */
-function aigrader_dashboard_warm_cache(): int {
-    return count(aigrader_dashboard_get_rows_cached(true));
+function block_aigrader_dashboard_warm_cache(): int {
+    return count(block_aigrader_dashboard_get_rows_cached(true));
 }
 
 /**
@@ -439,7 +439,7 @@ function aigrader_dashboard_warm_cache(): int {
  * @param int[]|null $gradablecourseids Null for every course.
  * @return stdClass[]
  */
-function aigrader_dashboard_filter_rows_by_courses(array $rows, ?array $gradablecourseids): array {
+function block_aigrader_dashboard_filter_rows_by_courses(array $rows, ?array $gradablecourseids): array {
     if ($gradablecourseids === null) {
         return $rows;
     }
@@ -472,7 +472,7 @@ function aigrader_dashboard_filter_rows_by_courses(array $rows, ?array $gradable
  * @param bool $usecache False to bypass the cache and re-query.
  * @return array{courses: array, total: int, overdue: int}
  */
-function aigrader_dashboard_get_ungraded_data(?array $gradablecourseids = null, bool $usecache = true): array {
+function block_aigrader_dashboard_get_ungraded_data(?array $gradablecourseids = null, bool $usecache = true): array {
     $courses = [];
     $total = 0;
     $overduethreshold = get_config('block_aigrader_dashboard', 'overdue_threshold') ?: 24;
@@ -483,10 +483,10 @@ function aigrader_dashboard_get_ungraded_data(?array $gradablecourseids = null, 
     }
 
     $records = $usecache
-        ? aigrader_dashboard_get_rows_cached()
-        : aigrader_dashboard_query_ungraded_rows();
+        ? block_aigrader_dashboard_get_rows_cached()
+        : block_aigrader_dashboard_query_ungraded_rows();
 
-    $records = aigrader_dashboard_filter_rows_by_courses($records, $gradablecourseids);
+    $records = block_aigrader_dashboard_filter_rows_by_courses($records, $gradablecourseids);
 
     $totaloverdue = 0;
 
@@ -541,10 +541,10 @@ function aigrader_dashboard_get_ungraded_data(?array $gradablecourseids = null, 
  *
  * @return array{courses: array, total: int, overdue: int}
  */
-function aigrader_dashboard_fetch_all_data(): array {
-    $ids = aigrader_dashboard_get_gradable_course_ids();
+function block_aigrader_dashboard_fetch_all_data(): array {
+    $ids = block_aigrader_dashboard_get_gradable_course_ids();
     if (empty($ids)) {
         return ['courses' => [], 'total' => 0, 'overdue' => 0];
     }
-    return aigrader_dashboard_get_ungraded_data($ids);
+    return block_aigrader_dashboard_get_ungraded_data($ids);
 }

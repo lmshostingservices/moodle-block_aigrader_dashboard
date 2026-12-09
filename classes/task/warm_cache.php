@@ -52,13 +52,13 @@ class warm_cache extends \core\task\scheduled_task {
         global $CFG;
         require_once($CFG->dirroot . '/blocks/aigrader_dashboard/locallib.php');
 
-        if (aigrader_dashboard_cache_ttl() <= 0) {
+        if (block_aigrader_dashboard_cache_ttl() <= 0) {
             mtrace('AI Essay Grader dashboard: caching is disabled, nothing to refresh.');
             return;
         }
 
         $started = microtime(true);
-        $rows = aigrader_dashboard_warm_cache();
+        $rows = block_aigrader_dashboard_warm_cache();
         $elapsed = round(microtime(true) - $started, 2);
 
         mtrace("AI Essay Grader dashboard: refreshed {$rows} course/quiz rows in {$elapsed}s.");
