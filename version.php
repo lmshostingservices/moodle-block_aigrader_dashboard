@@ -57,9 +57,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_aigrader_dashboard';
-$plugin->version   = 2026120900;
+$plugin->version   = 2026121800;
 $plugin->requires  = 2024042200;
 $plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '2.5.1';
-$plugin->release_prev = '2.5.0';
+$plugin->release   = '2.5.2';
+$plugin->release_prev = '2.5.1';

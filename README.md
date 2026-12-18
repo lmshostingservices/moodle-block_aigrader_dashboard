@@ -18,7 +18,7 @@ link that opens that quiz's marking queue.
 |---|---|
 | Moodle™ | 4.4 to 5.3 |
 | PHP | 8.1 or later |
-| Recommended | AI Essay Grader quiz report (quiz_aigrader). Without it the block still counts essays waiting for manual grading. |
+| Recommended | AI Essay Grader quiz report (quiz_aigrader). Without it the block still counts essays waiting for manual grading, and "Grade now" opens Moodle's manual grading report. |
 
 ## Installation
 
