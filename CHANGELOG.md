@@ -1,3 +1,13 @@
+## [v2.5.2] - 2026-12-18
+
+### Fixed
+
+- **"Grade now" works without the AI Essay Grader report.** The links always opened the AI
+  Essay Grader report (quiz_aigrader), so on a site without it they ended with "You cannot
+  access this report". They now open Moodle's own manual grading report when the AI Essay
+  Grader is not installed, and the AI Essay Grader report when it is. Raised in the Moodle
+  Marketplace review (MMRT-378).
+
 ## [v2.5.1] - 2026-12-09
 
 ### Changed

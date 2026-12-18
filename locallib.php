@@ -455,6 +455,18 @@ function block_aigrader_dashboard_filter_rows_by_courses(array $rows, ?array $gr
 }
 
 /**
+ * The quiz report that the "Grade now" links open.
+ *
+ * The AI Essay Grader report (quiz_aigrader) is recommended, not required. When it is not
+ * installed, the links open Moodle's own manual grading report instead.
+ *
+ * @return string The quiz report mode: 'aigrader' or 'grading'.
+ */
+function block_aigrader_dashboard_grading_report_mode(): string {
+    return \core_component::get_component_directory('quiz_aigrader') ? 'aigrader' : 'grading';
+}
+
+/**
  * Get ungraded essay data.
  *
  * v2.1.0: this is now the ONLY copy of this query. The block class and the notification
@@ -476,6 +488,7 @@ function block_aigrader_dashboard_get_ungraded_data(?array $gradablecourseids = 
     $courses = [];
     $total = 0;
     $overduethreshold = get_config('block_aigrader_dashboard', 'overdue_threshold') ?: 24;
+    $reportmode = block_aigrader_dashboard_grading_report_mode();
     $overduetime = time() - ($overduethreshold * 3600);
 
     if ($gradablecourseids !== null && empty($gradablecourseids)) {
@@ -512,7 +525,7 @@ function block_aigrader_dashboard_get_ungraded_data(?array $gradablecourseids = 
             'is_overdue'     => $isoverdue,
             'link'           => (new moodle_url('/mod/quiz/report.php', [
                 'id'   => $rec->cmid,
-                'mode' => 'aigrader',
+                'mode' => $reportmode,
             ]))->out(false),
         ];
 
